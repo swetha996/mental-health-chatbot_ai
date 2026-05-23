@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindfulChat — Mental Health Support</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Crisis Banner (hidden by default) -->
+  <div id="crisis-banner" class="crisis-banner hidden">
+    <div class="crisis-banner__inner">
+      <div class="crisis-banner__icon">🆘</div>
+      <div class="crisis-banner__content">
+        <p class="crisis-banner__title">You are not alone. Help is available right now.</p>
+        <ul id="crisis-lines" class="crisis-banner__lines"></ul>
+      </div>
+      <button class="crisis-banner__close" onclick="closeCrisisBanner()">✕</button>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <span class="sidebar__logo-icon">🌿</span>
+        <span class="sidebar__logo-text">MindfulChat</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <p class="sidebar__nav-label">Quick Actions</p>
+        <button class="sidebar__btn" onclick="sendQuick('breathe')">🫁 Breathing Exercise</button>
+        <button class="sidebar__btn" onclick="sendQuick('ground')">🌱 Grounding Technique</button>
+        <button class="sidebar__btn" onclick="sendQuick('tip')">✨ Self-Care Tip</button>
+        <button class="sidebar__btn" onclick="sendQuick('journal')">📓 Journaling Prompt</button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <p>Not a substitute for professional care.</p>
+        <a href="https://988lifeline.org" target="_blank" rel="noopener">988 Lifeline</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.crisistextline.org" target="_blank" rel="noopener">Crisis Text Line</a>
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <main class="chat">
+
+      <!-- Header -->
+      <header class="chat__header">
+        <div class="chat__header-info">
+          <div class="chat__avatar">🌿</div>
+          <div>
+            <p class="chat__name">MindfulChat</p>
+            <p class="chat__status"><span class="chat__status-dot"></span>Here for you</p>
+          </div>
+        </div>
+        <div id="mood-indicator" class="mood-indicator hidden">
+          <span id="mood-label"></span>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="chat__messages" id="messages">
+        <!-- Welcome message injected by JS -->
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator hidden" id="typing">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Input -->
+      <footer class="chat__footer">
+        <div class="chat__input-wrap">
+          <textarea
+            id="user-input"
+            class="chat__input"
+            placeholder="How are you feeling today…"
+            rows="1"
+            maxlength="500"
+          ></textarea>
+          <button id="send-btn" class="chat__send" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="chat__disclaimer">
+          MindfulChat is not a crisis service. If you're in danger, call <strong>988</strong> or your local emergency number.
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
