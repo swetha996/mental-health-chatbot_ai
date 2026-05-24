@@ -1,6 +1,36 @@
 import random
 from datetime import datetime
+import requests
+import os
+# Hugging Face API configuration
+HF_API_URL = "https://api-inference.huggingface.co/models/distilbert-base-uncased-finetuned-sst-2-english"
+HF_API_TOKEN = os.environ.get("HF_API_TOKEN")
 
+
+def analyze_sentiment(text):
+    """
+    Sends text to Hugging Face's sentiment analysis model.
+    Returns a tuple: (label, score)
+    label is "POSITIVE" or "NEGATIVE"
+    score is a confidence number between 0 and 1
+    Returns (None, None) if the API call fails.
+    """
+    if not HF_API_TOKEN:
+        return (None, None)
+    
+    headers = {"Authorization": f"Bearer {HF_API_TOKEN}"}
+    payload = {"inputs": text}
+    
+    try:
+        response = requests.post(HF_API_URL, headers=headers, json=payload, timeout=10)
+        if response.status_code == 200:
+            result = response.json()
+            top_result = result[0][0]
+            return (top_result["label"], top_result["score"])
+        else:
+            return (None, None)
+    except Exception:
+        return (None, None)
 # ── Crisis resources ──────────────────────────────────────────────────────────
 CRISIS_RESOURCES = {
     "message": (
